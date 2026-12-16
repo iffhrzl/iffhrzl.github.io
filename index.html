@@ -58,6 +58,13 @@
   .about p + p{margin-top:18px}
   .about b{font-weight:400;color:var(--ink)}
 
+
+  /* hover focus on roles + companies */
+  .about .hl{color:var(--ink);cursor:default;outline:none;transition:filter .25s, opacity .25s}
+  .about .t{transition:filter .25s, opacity .25s}
+  .about p.focusing .t,
+  .about p.focusing .hl:not(.on){filter:blur(5px);opacity:.35}
+
   /* projects grid */
   .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 20px}
   .proj{display:block;text-decoration:none;color:inherit}
@@ -153,8 +160,10 @@
   <section id="about" class="about">
     <div class="sh rise"><h2>About</h2></div>
     <div class="rule"></div>
-    <p class="rise">I'm based in <b>Malaysia</b>, shaping digital experiences at <b>ITMAX</b>. Before design I spent four years in <b>quality assurance</b>, so I tend to think about edge cases before anyone else does.</p>
-    <p class="rise">Outside work: scalable design systems, usability testing, analog journaling, and hunting for the next Pop Mart blind box.</p>
+    <p class="rise focus-text" id="work">
+      <span class="t">I've been fortunate to work as a </span><span class="hl" data-g="d" tabindex="0">UI/UX designer</span><span class="t">, </span><span class="hl" data-g="q" tabindex="0">QA engineer</span><span class="t"> and </span><span class="hl" data-g="i" tabindex="0">intern</span><span class="t"> at </span><span class="hl" data-g="d" tabindex="0">Pystorm</span><span class="t">, </span><span class="hl" data-g="d" tabindex="0">ITMAX Tech Solutions</span><span class="t">, </span><span class="hl" data-g="q" tabindex="0">Ant International</span><span class="t">, </span><span class="hl" data-g="i" tabindex="0">TF-AMD</span><span class="t">, </span><span class="hl" data-g="q" tabindex="0">Motorola Solutions</span><span class="t">, shaping products from the first test case to the final screen.</span>
+    </p>
+    <p class="rise">Outside work, I'm into scalable design systems, usability testing, analog journaling, and hunting for the next Pop Mart blind box.</p>
   </section>
 
   <section id="contact" class="contact">
@@ -182,6 +191,19 @@
     el.style.transitionDelay = (el.closest('.intro') ? i * 90 : 0) + 'ms';
     io.observe(el);
   });
+
+  (function(){
+    const p=document.getElementById('work'); if(!p) return;
+    const hls=[...p.querySelectorAll('.hl')];
+    const on=g=>{p.classList.add('focusing');hls.forEach(h=>h.classList.toggle('on',h.dataset.g===g));};
+    const off=()=>{p.classList.remove('focusing');hls.forEach(h=>h.classList.remove('on'));};
+    hls.forEach(h=>{
+      h.addEventListener('mouseenter',()=>on(h.dataset.g));
+      h.addEventListener('mouseleave',off);
+      h.addEventListener('focus',()=>on(h.dataset.g));
+      h.addEventListener('blur',off);
+    });
+  })();
 </script>
 </body>
 </html>
