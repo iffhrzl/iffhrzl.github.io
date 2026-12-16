@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iffah Rezali — UI/UX Designer</title>
+<meta name="description" content="Iffah Rezali is a UI/UX designer in Malaysia with a QA background, building small, playful things for the web.">
+<meta property="og:title" content="Iffah Rezali — UI/UX Designer">
+<meta property="og:description" content="Small, playful things for the web.">
+<meta property="og:image" content="https://iffhrzl.github.io/thumbs/get-dithered.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000;
+    --ink:#fff;
+    --soft:#dbdbdb;
+    --mute:#8a8a8a;
+    --line:#262626;
+    --card:#141414;
+    --accent:#45a8ff;
+    --display:"Young Serif", Georgia, serif;
+    --body:"Hedvig Letters Serif", Georgia, serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--soft);font-family:var(--body);font-size:20px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  ::selection{background:var(--accent);color:#000}
+
+  .wrap{max-width:820px;margin:0 auto;padding:0 28px}
+
+  /* top bar */
+  header{display:flex;justify-content:space-between;align-items:center;padding:40px 0 0}
+  .mark{font-family:var(--display);color:var(--ink);text-decoration:none;font-size:22px;letter-spacing:-.01em}
+  .mark span{color:var(--accent)}
+  nav{display:flex;gap:22px;font-size:16px}
+  nav a{color:var(--mute);text-decoration:none;transition:color .2s}
+  nav a:hover{color:var(--ink)}
+
+  /* intro */
+  .intro{padding:120px 0 96px}
+  .hello{font-size:22px;color:var(--soft);margin-bottom:14px}
+  h1{font-family:var(--display);font-weight:400;color:var(--ink);font-size:clamp(32px,5.2vw,44px);line-height:1.12;letter-spacing:-.01em;max-width:18ch}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lede{margin-top:24px;font-size:22px;max-width:34ch}
+
+  /* section headings, Josh-style short rule */
+  section{padding:56px 0}
+  .sh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:12px}
+  h2{font-family:var(--display);font-weight:400;color:var(--ink);font-size:32px;letter-spacing:-.01em}
+  .sh small{font-size:16px;color:var(--mute)}
+  .rule{width:48px;height:1px;background:var(--mute);opacity:.6;margin-bottom:36px}
+
+  /* about */
+  .about p{max-width:36ch;font-size:22px}
+  .about p + p{margin-top:18px}
+  .about b{font-weight:400;color:var(--ink)}
+
+  /* projects grid */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 20px}
+  .proj{display:block;text-decoration:none;color:inherit}
+  .proj.wide{grid-column:span 2}
+  .thumb{position:relative;overflow:hidden;border-radius:24px;background:var(--card);aspect-ratio:3/2;isolation:isolate}
+  .proj.wide .thumb{aspect-ratio:16/8}
+  .thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .thumb::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none}
+  .proj:hover .thumb img{transform:scale(1.035)}
+  .meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 6px 0}
+  .meta h3{font-family:var(--display);font-weight:400;color:var(--ink);font-size:22px}
+  .meta .arrow{color:var(--mute);font-size:18px;transition:transform .25s, color .25s}
+  .proj:hover .arrow{transform:translate(3px,-3px);color:var(--accent)}
+  .meta + p{padding:2px 6px 0;font-size:17px;color:var(--mute)}
+
+  /* contact */
+  .contact h2{font-size:clamp(32px,5vw,44px)}
+  .contact p{font-size:22px;max-width:34ch;margin-top:12px}
+  .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .links a{font-size:17px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 18px;transition:border-color .2s, background .2s}
+  .links a:hover{border-color:var(--ink);background:#111}
+
+  footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 48px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:15px;color:var(--mute)}
+  footer a{color:var(--mute)}
+  footer a:hover{color:var(--ink)}
+
+  /* fade in */
+  .rise{opacity:0;transform:translateY(14px);transition:opacity .8s ease, transform .8s ease}
+  .rise.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}.thumb img{transition:none}}
+
+  @media (max-width:640px){
+    body{font-size:18px}
+    nav{gap:14px}
+    .intro{padding:80px 0 56px}
+    .lede,.about p,.contact p{font-size:19px}
+    .grid{grid-template-columns:1fr}
+    .proj.wide{grid-column:auto}
+    .proj.wide .thumb{aspect-ratio:3/2}
+    .thumb{border-radius:18px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <a class="mark" href="/">iffah<span>.</span></a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="intro">
+    <p class="hello rise">Hi, I'm Iffah Rezali</p>
+    <h1 class="rise">I'm a UI/UX designer who breaks things for fun, then <em>makes them nicer</em>.</h1>
+    <p class="lede rise">Four years in QA taught me where products go wrong. Now I design them to go right, one small, playful web project at a time.</p>
+  </section>
+
+  <section id="projects">
+    <div class="sh rise"><h2>Projects</h2><small>2026—Today</small></div>
+    <div class="rule"></div>
+
+    <div class="grid">
+      <a class="proj wide rise" href="https://iffhrzl.github.io/get-dithered/">
+        <div class="thumb"><img src="thumbs/get-dithered.jpg" alt="Get Dithered: a dark, retro tool with source, preview and pattern panels" loading="lazy"></div>
+        <div class="meta"><h3>Get Dithered</h3><span class="arrow">↗</span></div>
+        <p>A browser tool that turns text and images into dithered pixel art. Nothing leaves your device.</p>
+      </a>
+
+      <a class="proj rise" href="https://iffhrzl.github.io/picture-vocab/">
+        <div class="thumb"><img src="thumbs/recallio.jpg" alt="Recallio landing page: Picture every word" loading="lazy"></div>
+        <div class="meta"><h3>Recallio</h3><span class="arrow">↗</span></div>
+        <p>Picture flashcards for learning Mandarin: character, pinyin and meaning in one view.</p>
+      </a>
+
+      <a class="proj rise" href="https://iffhrzl.github.io/worst-app-ever/">
+        <div class="thumb"><img src="thumbs/worst-app-ever.jpg" alt="Worst App Ever: pink screen with guilt-trip notifications" loading="lazy"></div>
+        <div class="meta"><h3>Worst App Ever</h3><span class="arrow">↗</span></div>
+        <p>A game made entirely of bad UX. Try to unsubscribe. I dare you.</p>
+      </a>
+
+      <a class="proj wide rise" href="https://iffhrzl.github.io/letters-museum/">
+        <div class="thumb"><img src="thumbs/letters-museum.jpg" alt="A Museum of Love Letters: a wall of typewritten letters on aged paper" loading="lazy"></div>
+        <div class="meta"><h3>A Museum of Love Letters</h3><span class="arrow">↗</span></div>
+        <p>Type a letter on a vintage typewriter, choose your paper and ink, and hang it on a shared wall.</p>
+      </a>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="sh rise"><h2>About</h2></div>
+    <div class="rule"></div>
+    <p class="rise">I'm based in <b>Malaysia</b>, shaping digital experiences at <b>ITMAX</b>. Before design I spent four years in <b>quality assurance</b>, so I tend to think about edge cases before anyone else does.</p>
+    <p class="rise">Outside work: scalable design systems, usability testing, analog journaling, and hunting for the next Pop Mart blind box.</p>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2 class="rise">Let's chat.</h2>
+    <p class="rise">Open to UI/UX roles and fun collaborations. Say hi.</p>
+    <div class="links rise">
+      <a href="mailto:iffahrezali841@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/iffahrezali">LinkedIn</a>
+      <a href="https://behance.net/iffahrezali">Behance</a>
+      <a href="https://github.com/iffhrzl">GitHub</a>
+      <a href="https://iffahrezali.framer.website/">Case studies</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>2026 · Iffah Rezali</span>
+    <span>Set in Young Serif &amp; Hedvig Letters Serif</span>
+  </footer>
+</div>
+
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rise').forEach((el, i) => {
+    el.style.transitionDelay = (el.closest('.intro') ? i * 90 : 0) + 'ms';
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
